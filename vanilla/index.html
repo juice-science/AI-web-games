@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141513">
+  <title>WORD / WORLD</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/data/properties.js"></script>
+  <script defer src="js/data/words.js"></script>
+  <script defer src="js/data/rules.js"></script>
+  <script defer src="js/data/levels.js"></script>
+  <script defer src="js/core/conditions.js"></script>
+  <script defer src="js/core/state.js"></script>
+  <script defer src="js/core/effects.js"></script>
+  <script defer src="js/core/interaction.js"></script>
+  <script defer src="js/core/movement.js"></script>
+  <script defer src="js/core/turn.js"></script>
+  <script defer src="js/core/history.js"></script>
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/ui/renderer.js"></script>
+  <script defer src="js/ui/input.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <h1>WORD <span>/</span> WORLD</h1>
+      <button id="open-stages" type="button">스테이지 선택</button>
+    </header>
+
+    <section class="playfield" aria-labelledby="stage-title">
+      <div class="stage-header">
+        <div>
+          <p id="stage-number" class="label"></p>
+          <h2 id="stage-title"></h2>
+        </div>
+        <div class="move-counter">
+          <span class="label">MOVES</span>
+          <span id="moves">00</span>
+        </div>
+      </div>
+
+      <div class="board-area">
+        <div id="board" class="board" role="group" aria-label="게임판"></div>
+      </div>
+
+      <div id="clear-panel" class="clear-panel" hidden>
+        <div><strong>STAGE CLEAR</strong> <span id="clear-moves"></span></div>
+        <div class="actions">
+          <button id="next" class="primary" type="button">다음 스테이지</button>
+          <button id="replay" type="button">다시 플레이</button>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="actions">
+          <button id="undo" type="button" aria-keyshortcuts="Z">실행 취소 <kbd>Z</kbd></button>
+          <button id="restart" type="button" aria-keyshortcuts="R">재시작 <kbd>R</kbd></button>
+        </div>
+        <p class="keyboard-help">이동 <kbd>방향키</kbd> <span>또는</span> <kbd>WASD</kbd></p>
+        <div class="direction-pad" role="group" aria-label="이동 방향">
+          <button type="button" data-direction="up">위</button>
+          <button type="button" data-direction="left">왼쪽</button>
+          <button type="button" data-direction="down">아래</button>
+          <button type="button" data-direction="right">오른쪽</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="details">
+      <section class="detail" aria-labelledby="objective-title">
+        <h2 id="objective-title" class="label">목표</h2>
+        <p id="objective"></p>
+      </section>
+      <section class="detail" aria-labelledby="log-title">
+        <h2 id="log-title" class="label">이벤트 로그</h2>
+        <ol id="events" class="events" aria-live="polite" aria-relevant="additions text"></ol>
+      </section>
+    </div>
+    <p id="game-error" class="error" role="alert" hidden></p>
+    <noscript><p class="error">플레이하려면 브라우저에서 JavaScript를 활성화하세요.</p></noscript>
+  </main>
+
+  <dialog id="stage-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-header">
+      <h2 id="dialog-title">스테이지 선택</h2>
+      <form method="dialog"><button type="submit">닫기</button></form>
+    </div>
+    <ol id="stage-list" class="stage-list"></ol>
+  </dialog>
+</body>
+</html>

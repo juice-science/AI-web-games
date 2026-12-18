@@ -164,7 +164,7 @@ function spin() {
         return;
     }
     isSpinning = true;
-    angularVelocity = Math.random() * 0.2 + 0.2; // Initial velocity
+    angularVelocity = Math.random() * 0.05 + 0.5; // Initial velocity
     animate();
 }
 
@@ -184,19 +184,29 @@ function animate() {
 
         // 당첨자 계산
         const total = items.reduce((sum, item) => sum + item.quantity, 0);
-        let angle = (startAngle % (2 * Math.PI));
-        if (angle < 0) angle += 2 * Math.PI;
+
+        // 1. 현재 룰렛의 회전각을 0 ~ 2*PI 범위로 정규화
+        let normalizedAngle = (startAngle % (2 * Math.PI));
+        if (normalizedAngle < 0) normalizedAngle += 2 * Math.PI;
+        /**
+     * 2. 화살표 위치 보정 (핵심!)
+     * 12시 방향 화살표는 Canvas 좌표계에서 1.5 * PI (270도) 지점입니다.
+     * 룰렛이 회전한 만큼을 뺀 뒤, 다시 양수 범위로 맞춥니다.
+     */
+        let winningAngle = (1.5 * Math.PI - normalizedAngle) % (2 * Math.PI);
+        if (winningAngle < 0) winningAngle += 2 * Math.PI;
+
         let acc = 0;
         let winnerIdx = 0;
         for (let i = 0; i < items.length; i++) {
             const span = (items[i].quantity / total) * 2 * Math.PI;
-            if (angle < acc + span) {
+            if (winningAngle >= acc && winningAngle < acc + span) {
                 winnerIdx = i;
                 break;
             }
             acc += span;
         }
-
+        console.log(winnerIdx);
         ctx.save();
 
         ctx.font = 'bold 30px sans-serif';
@@ -229,6 +239,8 @@ function addItem() {
 
     itemNameInput.value = '';
     itemQuantityInput.value = '1';
+    console.log(items);
+    console.log(colors);
     drawRoulette();
 }
 
@@ -240,4 +252,11 @@ window.addEventListener('resize', resizeCanvas);
 
 // 최초 실행 시 캔버스 크기 조정
 resizeCanvas();
+items.push({ name: "1a", quantity: 1 });
+items.push({ name: "2a", quantity: 1 });
+items.push({ name: "3S", quantity: 1 });
+console.log(items);
+colors.push(`hsl(20, 70%, 70%)`);
+colors.push(`hsl(50, 70%, 70%)`);
+colors.push(`hsl(100, 70%, 70%)`);
 drawRoulette();
